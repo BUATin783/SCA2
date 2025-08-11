@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCA - Super Clean Akira</title>
+    <!-- Import Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#006ec1',
+                        'secondary-blue': '#094fa4',
+                        'primary-yellow': '#ffc107',
+                        'secondary-yellow': '#ffeb3b',
+                        'dark-blue': '#002244',
+                    },
+                },
+            },
+        };
+    </script>
+    <!-- Import Font Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Import Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <!-- Import AOS untuk animasi -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        /* Gaya dasar */
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animasi yang sudah ada */
+        @keyframes fadeDown {
+            0% { opacity: 0; transform: translateY(-50px) scale(0.9) rotate(-3deg); }
+            50% { opacity: 1; transform: translateY(8px) scale(1.05) rotate(2deg); }
+            75% { transform: translateY(-4px) scale(0.98) rotate(-1deg); }
+            100% { transform: translateY(0) scale(1) rotate(0deg); }
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes sca-whatsappShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        @keyframes sca-iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        @keyframes sca-alamatShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            background: linear-gradient(180deg, #021f3a, #022f50);
+            color: white;
+            padding: 30px 20px 10px;
+            box-shadow: 0 -3px 15px rgba(0,0,0,0.5);
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #ffc107;
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: 1rem;
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #ffeb3b;
+        }
+
+        .footer-section i {
+            margin-right: 8px;
+        }
+
+        .copyright {
+            text-align: center;
+            width: 100%;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+
+        .copyright p {
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        /* CSS tambahan untuk memastikan semua elemen responsif */
+        h5 {
+            display: inline;
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-r from-primary-blue to-secondary-blue min-h-screen text-white">
+
+    <!-- Navigasi -->
+    <header class="w-full fixed top-0 z-50">
+        <nav class="bg-gradient-to-r from-primary-blue to-secondary-blue py-4 shadow-lg">
+            <div class="container mx-auto flex items-center justify-between px-4">
+            <img src="/Asset/logo.png" alt="Logo" class="h-6 w-auto" data-aos="zoom-in" data-aos-duration="1000" style="display: block; margin: 0 auto;">
+                <div class="md:hidden flex items-center">
+                    <button id="menu-button" class="text-white text-2xl focus:outline-none">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Dropdown menu untuk mobile -->
+        <div id="mobile-menu" class="md:hidden hidden bg-primary-blue bg-opacity-90 w-full absolute top-full left-0 py-4 transition-all duration-300 transform -translate-y-full">
+            <a href="#about" class="block px-4 py-2 text-white hover:bg-secondary-blue">About</a>
+            <a href="#services" class="block px-4 py-2 text-white hover:bg-secondary-blue">Services</a>
+        </div>
+    </header>
+
+    <!-- Bagian Hero -->
+    <section id="hero" class="pt-24 flex items-center justify-center min-h-screen bg-cover bg-center text-center px-4" style="background-image: url('/Asset/1236.jpg');">
+            <div style="background-color: rgba(0, 0, 0, 0.5); padding: 2rem; border-radius: 40px; max-width: 42rem; margin: 0 auto; width: 100%;" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="300">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-fade-down">Super Clean Akira</h1>
+            <p class="text-lg md:text-xl font-light mb-8 animate-slide-up">Menyediakan perawatan terbaik untuk motor kesayangan.</p>
+            <div data-aos="zoom-out-left" data-aos-duration="1000" data-aos-delay="1300">
+                <a href="https://wa.me/6281294178767" target="_blank" class="bg-primary-yellow text-dark-blue px-8 py-3 rounded-full font-bold text-lg hover:bg-yellow-400 transition-colors duration-200">Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian About -->
+    <section id="about" class="py-20 bg-white text-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-dark-blue" data-aos="fade-down">Tentang Kami</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+                <div class="md:w-1/2 p-6 rounded-lg shadow-lg bg-gray-100 w-full" data-aos="fade-right">
+                    <p class="text-lg leading-relaxed mb-4">
+                        <span class="font-semibold text-dark-blue">SCA (Super Clean Akira)<h5></span> Steam motor berada di Karawang yang fokus pada kebersihan dan perawatan detail. Kami percaya bahwa motor bukan hanya alat transportasi, tetapi juga cerminan kepribadian Anda.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        Kami berkomitmen untuk memberikan layanan terbaik, memastikan setiap detail motor Anda diperhatikan dengan teliti. Dengan tim profesional dan produk berkualitas, kami siap membuat motor Anda bersinar seperti baru.
+                    </p>
+                </div>
+                <div class="md:w-1/2 w-full" data-aos="fade-left">
+                    <img src="/Asset/R6.jpg" alt="Bengkel SCA" class="rounded-lg shadow-lg w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Services -->
+    <section id="services" class="py-20 bg-gradient-to-r from-primary-blue to-secondary-blue text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12" data-aos="fade-down">Layanan Kami</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white text-gray-800 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fa-solid fa-motorcycle text-5xl text-primary-blue mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">Cuci Motor</h3>
+                    <p class="text-sm">Layanan cuci motor detail untuk semua jenis motor.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white text-gray-800 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="fa-solid fa-spray-can text-5xl text-primary-blue mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">Poles Bodi</h3>
+                    <p class="text-sm">Mengembalikan kilau cat motor Anda dengan poles profesional.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white text-gray-800 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl" data-aos="zoom-in" data-aos-delay="600">
+                    <i class="fa-solid fa-car-battery text-5xl text-primary-blue mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">Detailing Mesin</h3>
+                    <p class="text-sm">Pembersihan mesin motor secara menyeluruh dan mendetail.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white text-gray-800 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl" data-aos="zoom-in" data-aos-delay="800">
+                    <i class="fa-solid fa-headset text-5xl text-primary-blue mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">Layanan Tambahan</h3>
+                    <p class="text-sm">Kami juga menyediakan layanan tambahan seperti coating, dll.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="bg-white text-gray-800 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl" data-aos="zoom-in" data-aos-delay="1000">
+                    <i class="fa-solid fa-handshake-angle text-5xl text-primary-blue mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">Konsultasi Gratis</h3>
+                    <p class="text-sm">Dapatkan saran perawatan terbaik untuk motor Anda.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="bg-white text-gray-800 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl" data-aos="zoom-in" data-aos-delay="1200">
+                    <i class="fa-solid fa-shield-halved text-5xl text-primary-blue mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">Perlindungan Cat</h3>
+                    <p class="text-sm">Layanan perlindungan cat untuk menjaga kilau motor Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>SCA</h3>
+                <p>Tempat di mana motor kesayangan Anda mendapatkan perawatan terbaik.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hubungi Kami</h3>
+                <p>
+                    <a href="https://wa.me/6281294178767" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-phone"></i> 0812-9417-8767
+                    </a>
+                </p>
+                <p>
+                    <a href="https://www.instagram.com/supercleanakira.id?igsh=ZzVwcnd1NzNtd2ps&utm_source=qr" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px;">
+                      <img src="/Asset/toppng.com-instagram-instagram-icon-transparent-background-instagram-logo-490x490.png" alt="Instagram Icon" style="width: 20px; height: 20px;"></i>supercleanakira.id
+                    </a>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Alamat</h3>
+                <p>
+                    <a href="https://maps.app.goo.gl/PU9YR7oNFaNigS279" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Jl. Pasundan, Adiarsa Bar., Kec. Karawang Barat<br>
+                        Karawang, Jawa Barat 41312
+                    </a>
+                </p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 SCA. Designed with passion. Built with precision.</p>
+        </div>
+    </footer>
+
+    <!-- Script AOS dan Custom JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ offset: 0 });
+
+        // Menggabungkan logika untuk menu dropdown mobile
+        document.getElementById('menu-button').addEventListener('click', function () {
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.remove('-translate-y-full');
+                mobileMenu.classList.add('translate-y-0');
+            } else {
+                mobileMenu.classList.remove('translate-y-0');
+                mobileMenu.classList.add('-translate-y-full');
+                setTimeout(() => mobileMenu.classList.add('hidden'), 300);
+            }
+
+
+        });
+    </script>
+</body>
+</html>
